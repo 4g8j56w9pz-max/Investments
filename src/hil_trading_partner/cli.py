@@ -123,7 +123,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     serve_parser = subparsers.add_parser("serve", help="Start the FastAPI web app.")
     serve_parser.add_argument("--host", default="0.0.0.0")
-    serve_parser.add_argument("--port", default=8787, type=int)
+    serve_parser.add_argument("--port", default=8788, type=int)
     serve_parser.add_argument("--reload", action="store_true")
     serve_parser.set_defaults(func=cmd_serve)
     return parser

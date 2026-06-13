@@ -62,13 +62,13 @@ python -m hil_trading_partner serve
 Open the dashboard on the AtomMan desktop:
 
 ```text
-http://127.0.0.1:8787
+http://127.0.0.1:8788
 ```
 
 For LAN browser access, visit:
 
 ```text
-http://<ATOMMAN_LOCAL_IP>:8787
+http://<ATOMMAN_LOCAL_IP>:8788
 ```
 
 Use the login form with your `APP_AUTH_TOKEN`. Do not use the example token for LAN access.
@@ -94,7 +94,7 @@ a VPN, or another private network if remote access is needed.
 3. On the iPhone, while connected to the same Wi-Fi, open:
 
    ```text
-   http://<ip>:8787
+   http://<ip>:8788
    ```
 
 4. Log in with your local auth token. Do not port-forward this app publicly.
@@ -180,13 +180,13 @@ Authorization: Bearer use-a-long-random-local-token
 Plain text brief:
 
 ```text
-GET http://<ip>:8787/api/brief/latest?format=text
+GET http://<ip>:8788/api/brief/latest?format=text
 ```
 
 JSON brief:
 
 ```text
-GET http://<ip>:8787/api/brief/latest?format=json
+GET http://<ip>:8788/api/brief/latest?format=json
 ```
 
 ## Why v1 Does Not Execute Trades
