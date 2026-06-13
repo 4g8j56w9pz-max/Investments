@@ -1,0 +1,6 @@
+symbol,price,currency,provider,as_of
+ADA,1.25,USD,sample,2026-06-13T09:30:00-04:00
+PENGU,0.009,USD,sample,2026-06-13T07:00:00-04:00
+BTC,100000.00,USD,sample,2026-06-13T09:30:00-04:00
+USD,1.00,USD,sample,2026-06-13T09:30:00-04:00
+

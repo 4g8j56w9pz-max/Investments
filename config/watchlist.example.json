@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "symbol": "ADA",
+      "asset_class": "crypto",
+      "target_review_below": "0.50",
+      "target_review_above": "1.20",
+      "max_allocation_pct": 35,
+      "notes": "Review only. No automatic trade."
+    },
+    {
+      "symbol": "PENGU",
+      "asset_class": "crypto",
+      "target_review_below": "0.010",
+      "target_review_above": "0.050",
+      "max_allocation_pct": 20,
+      "notes": "High volatility; review carefully."
+    },
+    {
+      "symbol": "BTC",
+      "asset_class": "crypto",
+      "target_review_below": "90000",
+      "target_review_above": "125000",
+      "max_allocation_pct": 40,
+      "notes": "Reference asset."
+    },
+    {
+      "symbol": "ETH",
+      "asset_class": "crypto",
+      "target_review_below": "2500",
+      "target_review_above": "4500",
+      "max_allocation_pct": 40,
+      "notes": "Reference asset."
+    }
+  ]
+}
+

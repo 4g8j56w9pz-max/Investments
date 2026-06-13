@@ -1,0 +1,7 @@
+symbol,asset_name,asset_class,quantity,cost_basis_total,source,as_of
+ADA,Cardano,crypto,10000,3500.00,sample,2026-06-13T09:30:00-04:00
+PENGU,Pudgy Penguins,crypto,100000,2000.00,sample,2026-06-13T09:30:00-04:00
+BTC,Bitcoin,crypto,0.05,3000.00,sample,2026-06-13T09:30:00-04:00
+ETH,Ethereum,crypto,1.25,4000.00,sample,2026-06-13T09:30:00-04:00
+USD,Cash,cash,250,250.00,sample,2026-06-13T09:30:00-04:00
+

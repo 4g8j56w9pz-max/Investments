@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "symbol": "ADA",
+      "asset_class": "crypto",
+      "target_review_below": "0.50",
+      "target_review_above": "1.20",
+      "max_allocation_pct": 35,
+      "notes": "Sample threshold creates a human review ticket."
+    },
+    {
+      "symbol": "PENGU",
+      "asset_class": "crypto",
+      "target_review_below": "0.010",
+      "target_review_above": "0.050",
+      "max_allocation_pct": 20,
+      "notes": "Sample stale price and threshold review."
+    },
+    {
+      "symbol": "BTC",
+      "asset_class": "crypto",
+      "target_review_below": "90000",
+      "target_review_above": "125000",
+      "max_allocation_pct": 40,
+      "notes": "Reference asset."
+    },
+    {
+      "symbol": "ETH",
+      "asset_class": "crypto",
+      "target_review_below": "2500",
+      "target_review_above": "4500",
+      "max_allocation_pct": 40,
+      "notes": "Sample missing price warning."
+    }
+  ]
+}
+

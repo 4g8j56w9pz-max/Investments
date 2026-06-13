@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="page">
+  <h1>Latest Report</h1>
+  <section class="brief-panel">
+    <pre>{{ brief }}</pre>
+  </section>
+  <section>
+    <h2>Current Summary</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Total value</td><td>{{ summary.total_market_value|money }}</td></tr>
+          <tr><td>Total unrealized P/L</td><td>{{ summary.total_unrealized_gain_loss|money }}</td></tr>
+          <tr><td>Open tickets</td><td>{{ open_tickets|length }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}
+

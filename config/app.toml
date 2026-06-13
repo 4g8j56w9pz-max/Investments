@@ -1,0 +1,7 @@
+mode = "READ_ONLY"
+host = "0.0.0.0"
+port = 8787
+database_path = "data/processed/hil_trading_partner.sqlite3"
+audit_log_path = "logs/audit.jsonl"
+reports_dir = "reports"
+

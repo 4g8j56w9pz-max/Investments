@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="page">
+  <section class="hero-row">
+    <div>
+      <p class="eyebrow">{{ read_only_mode }}</p>
+      <h1>Review Tickets</h1>
+    </div>
+    <form action="/run-analysis" method="post">
+      <button class="primary" type="submit">Run Analysis</button>
+    </form>
+  </section>
+
+  <section class="ticket-list">
+    {% for ticket in open_tickets %}
+    <article class="ticket">
+      <div class="ticket-header">
+        <h2>{{ ticket.symbol }}</h2>
+        <span>{{ ticket.ticket_type }}</span>
+      </div>
+      <h3>{{ ticket.title }}</h3>
+      <p><strong>Reason:</strong> {{ ticket.reason }}</p>
+      <p><strong>Risk:</strong> {{ ticket.risk_notes|join("; ") }}</p>
+      <p><strong>Invalidation:</strong> {{ ticket.invalidation_criteria }}</p>
+      <form class="decision-form" action="/proposals/{{ ticket.id }}/decision" method="post">
+        <select name="status" aria-label="Decision">
+          <option value="watching">Watching</option>
+          <option value="needs_more_data">Needs more data</option>
+          <option value="rejected">Reject</option>
+          <option value="approved_for_manual_execution">Approve for manual execution</option>
+          <option value="closed">Close</option>
+        </select>
+        <input name="notes" type="text" placeholder="Notes">
+        <button type="submit">Record</button>
+      </form>
+    </article>
+    {% else %}
+    <div class="empty-state">No open review tickets.</div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
+

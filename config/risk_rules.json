@@ -1,0 +1,18 @@
+{
+  "max_single_position_pct": 35,
+  "max_asset_class_pct": {
+    "crypto": 80,
+    "equity": 80,
+    "etf": 90,
+    "cash": 100
+  },
+  "max_new_trade_pct_of_cash": 10,
+  "max_daily_loss_pct": 3,
+  "require_human_approval": true,
+  "no_options": true,
+  "no_margin": true,
+  "no_leverage": true,
+  "min_data_freshness_minutes": 60,
+  "allow_execution": false
+}
+

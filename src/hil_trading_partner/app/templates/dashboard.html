@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="page">
+  <section class="hero-row">
+    <div>
+      <p class="eyebrow">{{ read_only_mode }}</p>
+      <h1>Today's Brief</h1>
+    </div>
+    <form action="/run-analysis" method="post">
+      <button class="primary" type="submit">Run Analysis</button>
+    </form>
+  </section>
+
+  <section class="summary-grid">
+    <div class="metric">
+      <span>Total Value</span>
+      <strong>{{ summary.total_market_value|money }}</strong>
+    </div>
+    <div class="metric">
+      <span>Unrealized P/L</span>
+      <strong>{{ summary.total_unrealized_gain_loss|money }}</strong>
+    </div>
+    <div class="metric">
+      <span>Cash</span>
+      <strong>{{ summary.cash_value|money }}</strong>
+    </div>
+    <div class="metric {% if open_tickets %}risk{% endif %}">
+      <span>Open Tickets</span>
+      <strong>{{ open_tickets|length }}</strong>
+    </div>
+  </section>
+
+  <section class="brief-panel">
+    <pre>{{ brief }}</pre>
+  </section>
+
+  <section class="two-column">
+    <div>
+      <h2>Signals</h2>
+      <ul class="warning-list">
+        {% for warning in summary.concentration_warnings %}
+        <li class="risk">{{ warning }}</li>
+        {% endfor %}
+        {% for warning in summary.stale_data_warnings %}
+        <li>{{ warning }}</li>
+        {% endfor %}
+        {% if not summary.concentration_warnings and not summary.stale_data_warnings %}
+        <li>No configured warnings.</li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Imports</h2>
+      <form class="panel-form" action="/import/holdings" method="post" enctype="multipart/form-data">
+        <label for="holdings-file">Holdings CSV</label>
+        <input id="holdings-file" name="file" type="file" accept=".csv" required>
+        <button type="submit">Import Holdings</button>
+      </form>
+      <form class="panel-form" action="/import/prices" method="post" enctype="multipart/form-data">
+        <label for="prices-file">Prices CSV</label>
+        <input id="prices-file" name="file" type="file" accept=".csv" required>
+        <button type="submit">Import Prices</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>{% if portfolio_view %}Portfolio{% else %}Top Positions{% endif %}</h2>
+      {% if not portfolio_view %}<a class="text-link" href="/portfolio">View all</a>{% endif %}
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Value</th>
+            <th>P/L</th>
+            <th>Weight</th>
+            <th>Warnings</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set rows = positions if portfolio_view else summary.top_positions %}
+          {% for position in rows %}
+          <tr>
+            <td><strong>{{ position.symbol }}</strong></td>
+            <td>{{ position.quantity }}</td>
+            <td>{{ position.price|money }}</td>
+            <td>{{ position.market_value|money }}</td>
+            <td>{{ position.unrealized_gain_loss|money }}</td>
+            <td>{{ position.portfolio_weight_pct|pct }}</td>
+            <td>{{ position.warnings|join("; ") if position.warnings else "None" }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7">No holdings loaded.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}
+

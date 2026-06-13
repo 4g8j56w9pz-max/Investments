@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIL Trading Partner</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">HIL Trading Partner</a>
+    {% if not login_only %}
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/proposals">Tickets</a>
+      <a href="/reports/latest">Report</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  {% set notice = message or request.query_params.get('message') %}
+  {% if notice %}
+  <div class="notice">{{ notice }}</div>
+  {% endif %}
+
+  {% if auth and not auth.token_configured %}
+  <div class="banner warning">APP_AUTH_TOKEN is not configured. Non-local requests are blocked.</div>
+  {% endif %}
+
+  {% if login_only %}
+  <main class="page narrow">
+    <h1>Login</h1>
+    <form class="panel-form" action="/login" method="post">
+      <label for="token">Auth token</label>
+      <input id="token" name="token" type="password" autocomplete="current-password">
+      <button type="submit">Continue</button>
+    </form>
+  </main>
+  {% else %}
+  {% block content %}{% endblock %}
+  {% endif %}
+
+  <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>
+
